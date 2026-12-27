@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="speedster"
+version="1.0.0"
+displayName="Speedster"
+[[dependencies.speedster]]
+modId="palladium"
+mandatory=true
+versionRange="[4,)"
+ordering="AFTER"
+side="BOTH"

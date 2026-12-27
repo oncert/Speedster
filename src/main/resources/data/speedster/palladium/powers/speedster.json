@@ -1,0 +1,221 @@
+{
+  "name": "Спидстер",
+  "icon": "minecraft:sugar",
+  "gui_display_type": "tree",
+  "abilities": {
+    "speed": {
+      "title": "Суперскорость",
+      "icon": "minecraft:sugar",
+      "gui_position": [
+        0,
+        0
+      ],
+      "type": "palladium:attribute_modifier",
+      "attribute": "minecraft:generic.movement_speed",
+      "amount": 2.0,
+      "operation": 2,
+      "uuid": "6f1c2b7a-3d4e-4a91-9c0b-1f2e3d4c5b6a",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "key_type": "key_bind"
+          }
+        ]
+      }
+    },
+    "lightning_trail": {
+      "title": "Молнии за спиной",
+      "icon": "minecraft:lightning_rod",
+      "gui_position": [
+        2,
+        -1
+      ],
+      "type": "palladium:attribute_modifier",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "speed"
+          },
+          {
+            "type": "palladium:objective_score",
+            "objective": "speedster_points",
+            "min": 5,
+            "max": 1000000
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "key_type": "key_bind"
+          }
+        ]
+      },
+      "attribute": "speedster:lightning",
+      "amount": 1.0,
+      "operation": 0,
+      "uuid": "a1b2c3d4-1111-4a22-9b33-123456789001"
+    },
+    "afterimage": {
+      "title": "Копии",
+      "icon": "minecraft:armor_stand",
+      "gui_position": [
+        4,
+        -1
+      ],
+      "type": "palladium:attribute_modifier",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "lightning_trail"
+          },
+          {
+            "type": "palladium:objective_score",
+            "objective": "speedster_points",
+            "min": 10,
+            "max": 1000000
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "key_type": "key_bind"
+          }
+        ]
+      },
+      "attribute": "speedster:afterimage",
+      "amount": 1.0,
+      "operation": 0,
+      "uuid": "a1b2c3d4-1111-4a22-9b33-123456789002"
+    },
+    "phasing": {
+      "title": "Фазирование",
+      "icon": "minecraft:glass",
+      "gui_position": [
+        2,
+        1
+      ],
+      "type": "palladium:intangibility",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "speed"
+          },
+          {
+            "type": "palladium:objective_score",
+            "objective": "speedster_points",
+            "min": 20,
+            "max": 1000000
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:held",
+            "key_type": "key_bind"
+          }
+        ]
+      }
+    },
+    "phase_strike": {
+      "title": "Фазовый удар",
+      "icon": "minecraft:iron_sword",
+      "gui_position": [
+        4,
+        1
+      ],
+      "type": "palladium:command",
+      "commands": [
+        "execute anchored eyes positioned ^ ^ ^2 run damage @e[type=#speedster:humanoid,distance=..1.5,sort=nearest,limit=1] 1000 minecraft:player_attack by @s"
+      ],
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "phasing"
+          },
+          {
+            "type": "palladium:objective_score",
+            "objective": "speedster_points",
+            "min": 40,
+            "max": 1000000
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:action",
+            "key_type": "key_bind"
+          }
+        ]
+      }
+    },
+    "vortex": {
+      "title": "Вихрь",
+      "icon": "minecraft:feather",
+      "gui_position": [
+        2,
+        3
+      ],
+      "type": "palladium:command",
+      "commands": [
+        "execute anchored eyes positioned ^ ^ ^3 if entity @e[type=!minecraft:player,type=!minecraft:item,type=!minecraft:experience_orb,distance=..3] run scoreboard players add @s speedster_points 1",
+        "execute anchored eyes positioned ^ ^ ^3 run effect give @e[type=!minecraft:player,type=!minecraft:item,distance=..3] minecraft:levitation 2 4"
+      ],
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "speed"
+          },
+          {
+            "type": "palladium:objective_score",
+            "objective": "speedster_points",
+            "min": 15,
+            "max": 1000000
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:action",
+            "key_type": "key_bind"
+          }
+        ]
+      }
+    },
+    "bolt": {
+      "title": "Бросок молнии",
+      "icon": "minecraft:trident",
+      "gui_position": [
+        2,
+        -3
+      ],
+      "type": "palladium:command",
+      "commands": [
+        "execute anchored eyes positioned ^ ^ ^10 if entity @e[type=!minecraft:player,type=!minecraft:item,type=!minecraft:experience_orb,distance=..3] run scoreboard players add @s speedster_points 1",
+        "execute anchored eyes positioned ^ ^ ^10 run summon minecraft:lightning_bolt"
+      ],
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "speed"
+          },
+          {
+            "type": "palladium:objective_score",
+            "objective": "speedster_points",
+            "min": 30,
+            "max": 1000000
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:action",
+            "key_type": "key_bind"
+          }
+        ]
+      }
+    }
+  }
+}

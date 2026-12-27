@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "minecraft:is_lightning",
+                "expected": true
+              }
+            ]
+          }
+        },
+        "player": {
+          "effects": {
+            "minecraft:speed": {},
+            "minecraft:regeneration": {}
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "speedster:struck"
+  }
+}
