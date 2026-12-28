@@ -42,10 +42,10 @@ public class Effects {
             }
             var t = TRAILS.computeIfAbsent(p, k -> new ArrayDeque<>());
             var last = t.peekFirst();
-            if (last == null || last.pos.distanceToSqr(p.position()) > 0.1) {
+            if (last == null || last.pos.distanceToSqr(p.position()) > 0.001) {
                 t.addFirst(new Point(p.position(), p.yBodyRot, p.walkAnimation.position()));
                 if (t.size() > LENGTH) t.removeLast();
-            } else {
+            } else if (!t.isEmpty()) {
                 t.removeLast(); // стоим на месте: след тает
             }
         }
@@ -110,14 +110,16 @@ public class Effects {
                 Vec3 to = points.get(i).pos.add((random.nextDouble() - 0.5) * 0.4,
                         height + (random.nextDouble() - 0.5) * 0.4, (random.nextDouble() - 0.5) * 0.4);
                 int a = 220 * (LENGTH - i) / LENGTH;
-                quad(m, vc, from, to, 0.04, a);
+                quad(m, vc, from, to, new Vec3(0, 0.07, 0), a);
+                Vec3 side = to.subtract(from).cross(new Vec3(0, 1, 0)).normalize().scale(0.07);
+                quad(m, vc, from, to, side, a); // крест, чтобы было видно и сзади
                 from = to;
             }
         }
     }
 
-    private static void quad(Matrix4f m, VertexConsumer vc, Vec3 a, Vec3 b, double w, int alpha) {
-        Vec3[] v = {a.add(0, -w, 0), b.add(0, -w, 0), b.add(0, w, 0), a.add(0, w, 0)};
+    private static void quad(Matrix4f m, VertexConsumer vc, Vec3 a, Vec3 b, Vec3 w, int alpha) {
+        Vec3[] v = {a.subtract(w), b.subtract(w), b.add(w), a.add(w)};
         for (int i = 0; i < 4; i++) vertex(m, vc, v[i], alpha);
         for (int i = 3; i >= 0; i--) vertex(m, vc, v[i], alpha); // обратная сторона
     }

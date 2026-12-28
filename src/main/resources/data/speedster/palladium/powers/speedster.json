@@ -1,19 +1,19 @@
 {
   "name": "Спидстер",
-  "icon": "minecraft:sugar",
+  "icon": "speedster:textures/icons/bolt.png",
   "gui_display_type": "tree",
   "abilities": {
     "speed": {
       "title": "Суперскорость",
-      "icon": "minecraft:sugar",
+      "icon": "speedster:textures/icons/speed.png",
       "gui_position": [
         0,
         0
       ],
       "type": "palladium:attribute_modifier",
-      "attribute": "minecraft:generic.movement_speed",
-      "amount": 2.0,
-      "operation": 2,
+      "attribute": "speedster:speed",
+      "amount": 1.0,
+      "operation": 0,
       "uuid": "6f1c2b7a-3d4e-4a91-9c0b-1f2e3d4c5b6a",
       "conditions": {
         "enabling": [
@@ -26,7 +26,7 @@
     },
     "lightning_trail": {
       "title": "Молнии за спиной",
-      "icon": "minecraft:lightning_rod",
+      "icon": "speedster:textures/icons/lightning_trail.png",
       "gui_position": [
         2,
         -1
@@ -59,7 +59,7 @@
     },
     "afterimage": {
       "title": "Копии",
-      "icon": "minecraft:armor_stand",
+      "icon": "speedster:textures/icons/afterimage.png",
       "gui_position": [
         4,
         -1
@@ -92,7 +92,7 @@
     },
     "phasing": {
       "title": "Фазирование",
-      "icon": "minecraft:glass",
+      "icon": "speedster:textures/icons/phasing.png",
       "gui_position": [
         2,
         1
@@ -121,7 +121,7 @@
     },
     "phase_strike": {
       "title": "Фазовый удар",
-      "icon": "minecraft:iron_sword",
+      "icon": "speedster:textures/icons/phase_strike.png",
       "gui_position": [
         4,
         1
@@ -153,7 +153,7 @@
     },
     "vortex": {
       "title": "Вихрь",
-      "icon": "minecraft:feather",
+      "icon": "speedster:textures/icons/vortex.png",
       "gui_position": [
         2,
         3
@@ -186,7 +186,7 @@
     },
     "bolt": {
       "title": "Бросок молнии",
-      "icon": "minecraft:trident",
+      "icon": "speedster:textures/icons/bolt.png",
       "gui_position": [
         2,
         -3
@@ -212,6 +212,39 @@
         "enabling": [
           {
             "type": "palladium:action",
+            "key_type": "key_bind"
+          }
+        ]
+      }
+    },
+    "flashtime": {
+      "title": "Флэштайм",
+      "icon": "speedster:textures/icons/flashtime.png",
+      "gui_position": [
+        4,
+        3
+      ],
+      "type": "palladium:attribute_modifier",
+      "attribute": "speedster:flashtime",
+      "amount": 1.0,
+      "operation": 0,
+      "uuid": "a1b2c3d4-1111-4a22-9b33-123456789003",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "speed"
+          },
+          {
+            "type": "palladium:objective_score",
+            "objective": "speedster_points",
+            "min": 50,
+            "max": 1000000
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:toggle",
             "key_type": "key_bind"
           }
         ]

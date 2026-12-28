@@ -32,6 +32,9 @@ public class Speedster {
     public static final RegistryObject<Attribute> LIGHTNING = flag("lightning");
     public static final RegistryObject<Attribute> AFTERIMAGE = flag("afterimage");
 
+    public static final RegistryObject<Attribute> SPEED = flag("speed");
+    public static final RegistryObject<Attribute> FLASHTIME = flag("flashtime");
+
     private static RegistryObject<Attribute> flag(String name) {
         return ATTRS.register(name, () -> new RangedAttribute("attribute.speedster." + name, 0, 0, 1).setSyncable(true));
     }
@@ -41,6 +44,8 @@ public class Speedster {
         ITEMS.register(bus);
         ATTRS.register(bus);
         bus.addListener((EntityAttributeModificationEvent e) -> {
+            e.add(EntityType.PLAYER, SPEED.get());
+            e.add(EntityType.PLAYER, FLASHTIME.get());
             e.add(EntityType.PLAYER, LIGHTNING.get());
             e.add(EntityType.PLAYER, AFTERIMAGE.get());
         });
@@ -53,6 +58,7 @@ public class Speedster {
         MinecraftForge.EVENT_BUS.addListener((LivingEquipmentChangeEvent e) -> {
             if (e.getEntity() instanceof net.minecraft.world.entity.player.Player p) p.refreshDisplayName();
         });
+        Powers.init();
         if (FMLEnvironment.dist == Dist.CLIENT) SpeedsterClient.init(bus);
     }
 }
