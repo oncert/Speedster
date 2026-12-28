@@ -1,1 +1,13 @@
-{"item.speedster.suit": "Speedster Suit", "attribute.speedster.lightning": "Lightning", "attribute.speedster.afterimage": "Afterimage", "key.speedster.faster": "Faster", "key.speedster.slower": "Slower", "key.categories.speedster": "Speedster"}
+{
+  "item.speedster.suit": "Speedster Suit",
+  "attribute.speedster.lightning": "Lightning",
+  "attribute.speedster.afterimage": "Afterimage",
+  "key.speedster.faster": "Faster",
+  "key.speedster.slower": "Slower",
+  "key.categories.speedster": "Speedster",
+  "item.speedster.ring": "Suit Ring",
+  "item.speedster.syringe": "Empty Syringe",
+  "item.speedster.injection": "Speed Injection",
+  "item.speedster.injection_temp": "Temporary Injection (5 min)",
+  "itemGroup.speedster": "Speedster"
+}

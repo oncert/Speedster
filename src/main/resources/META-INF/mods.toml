@@ -3,11 +3,17 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 [[mods]]
 modId="speedster"
-version="1.0.0"
+version="1.1.0"
 displayName="Speedster"
 [[dependencies.speedster]]
 modId="palladium"
 mandatory=true
 versionRange="[4,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.speedster]]
+modId="lodestone"
+mandatory=true
+versionRange="[1.6,)"
 ordering="AFTER"
 side="BOTH"

@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "speedster:item/injection"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "speedster:used": 0.33
+      },
+      "model": "speedster:item/injection_1"
+    },
+    {
+      "predicate": {
+        "speedster:used": 0.66
+      },
+      "model": "speedster:item/injection_2"
+    }
+  ]
+}

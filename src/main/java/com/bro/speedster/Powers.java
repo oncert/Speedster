@@ -45,6 +45,14 @@ public class Powers {
                 });
         MinecraftForge.EVENT_BUS.addListener(Powers::playerTick);
         MinecraftForge.EVENT_BUS.addListener(Powers::slowTime);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerEvent.Clone e) -> {
+            var from = e.getOriginal().getPersistentData();
+            var to = e.getEntity().getPersistentData();
+            for (String key : new String[]{"speedster_level", "speedster_temp", "speedster_color"})
+                if (from.contains(key)) to.put(key, from.get(key).copy());
+            if (from.contains("speedster_color"))
+                e.getEntity().getAttribute(Speedster.COLOR.get()).setBaseValue(from.getInt("speedster_color"));
+        });
         MinecraftForge.EVENT_BUS.addListener((AttackEntityEvent e) -> {
             // чтобы в замедлении можно было бить несколько раз
             if (isFlashing(e.getEntity())) e.getTarget().invulnerableTime = 0;
@@ -59,6 +67,7 @@ public class Powers {
     private static void change(ServerPlayer p, int delta) {
         int level = Math.max(1, Math.min(MAX_LEVEL, level(p) + delta));
         p.getPersistentData().putInt("speedster_level", level);
+        p.getAttribute(Speedster.LEVEL.get()).setBaseValue(level);
         p.displayClientMessage(Component.literal("Скорость: " + level + "/" + MAX_LEVEL), true);
     }
 
@@ -70,6 +79,13 @@ public class Powers {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p)) return;
         boolean on = p.getAttributeValue(Speedster.SPEED.get()) > 0.5;
         int level = level(p);
+        p.getAttribute(Speedster.LEVEL.get()).setBaseValue(level);
+        long until = p.getPersistentData().getLong("speedster_temp");
+        if (until != 0 && p.level().getServer().overworld().getGameTime() >= until) {
+            p.getPersistentData().remove("speedster_temp");
+            InjectionItem.command(p, "superpower remove speedster @s");
+            p.displayClientMessage(Component.literal("Действие инъекции закончилось"), true);
+        }
         set(p.getAttribute(Attributes.MOVEMENT_SPEED), SPEED_ID, on, level * BONUS_PER_LEVEL,
                 AttributeModifier.Operation.MULTIPLY_TOTAL);
         set(p.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get()), STEP_ID, on, 0.5,

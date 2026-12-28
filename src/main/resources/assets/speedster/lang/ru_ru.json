@@ -1,1 +1,13 @@
-{"item.speedster.suit": "Костюм спидстера", "attribute.speedster.lightning": "Молнии", "attribute.speedster.afterimage": "Копии", "key.speedster.faster": "Быстрее", "key.speedster.slower": "Медленнее", "key.categories.speedster": "Спидстер"}
+{
+  "item.speedster.suit": "Костюм спидстера",
+  "attribute.speedster.lightning": "Молнии",
+  "attribute.speedster.afterimage": "Копии",
+  "key.speedster.faster": "Быстрее",
+  "key.speedster.slower": "Медленнее",
+  "key.categories.speedster": "Спидстер",
+  "item.speedster.ring": "Кольцо с костюмом",
+  "item.speedster.syringe": "Пустой шприц",
+  "item.speedster.injection": "Инъекция скорости",
+  "item.speedster.injection_temp": "Временная инъекция (5 минут)",
+  "itemGroup.speedster": "Спидстер"
+}

@@ -21,6 +21,17 @@ public class SuitItem extends Item implements Equipable {
         return swapWithEquipmentSlot(this, level, player, hand);
     }
 
+    @Override // броня как у железного нагрудника
+    public com.google.common.collect.Multimap<net.minecraft.world.entity.ai.attributes.Attribute,
+            net.minecraft.world.entity.ai.attributes.AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+        if (slot != EquipmentSlot.CHEST) return com.google.common.collect.ImmutableMultimap.of();
+        return com.google.common.collect.ImmutableMultimap.of(
+                net.minecraft.world.entity.ai.attributes.Attributes.ARMOR,
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        java.util.UUID.fromString("b7e1a0c2-0003-4f3a-9a11-5d2c6e7f8a03"), "speedster armor", 6,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+    }
+
     public static boolean isWearing(LivingEntity e) {
         return e.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof SuitItem;
     }
